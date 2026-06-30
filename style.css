@@ -1,0 +1,267 @@
+/* ================= CONFIGURAÇÕES GERAIS ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+}
+
+/* ================= COMPORTAMENTO DO VENTO (PARA TODAS AS PÁGINAS) ================= */
+.efeito-vento {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; 
+    pointer-events: none;
+}
+
+.folha {
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    background-color: rgba(244, 162, 97, 0.6); 
+    border-radius: 50% 0 50% 0; 
+    animation: voar 8s linear infinite;
+}
+
+.folha:nth-child(1) { top: 15%; left: -5%; animation-delay: 0s; }
+.folha:nth-child(2) { top: 45%; left: -5%; animation-delay: 2s; animation-duration: 6s; }
+.folha:nth-child(3) { top: 30%; left: -5%; animation-delay: 4s; animation-duration: 9s; }
+.folha:nth-child(4) { top: 75%; left: -5%; animation-delay: 1s; animation-duration: 7s; }
+.folha:nth-child(5) { top: 60%; left: -5%; animation-delay: 5s; }
+
+@keyframes voar {
+    0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateX(110vw) translateY(120px) rotate(720deg); opacity: 0; }
+}
+
+/* ================= CONFIGURAÇÃO DA PÁGINA 1 ================= */
+.body-pagina-1 {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-color: #000;
+}
+
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.conteudo-pagina-1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.header-principal h1 {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #f4a261; 
+    text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.95);
+}
+
+.texto-impacto p {
+    font-size: 1.35rem;
+    line-height: 1.9;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    background-color: transparent;
+    padding: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 1), -2px -2px 4px rgba(0, 0, 0, 1), 2px -2px 4px rgba(0, 0, 0, 1), -2px 2px 4px rgba(0, 0, 0, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.texto-impacto p.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= ESTRUTURA GERAL DE CONTEÚDO (PÁGS 2 E 3) ================= */
+.conteudo-contexto {
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+    z-index: 3; /* Fica na frente das folhas animadas */
+}
+
+.conteudo-contexto h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #f4a261;
+}
+
+.divisor {
+    width: 80px;
+    height: 4px;
+    background-color: #e76f51;
+    border: none;
+    margin: 0 auto 40px auto;
+    border-radius: 2px;
+}
+
+/* ================= CONFIGURAÇÃO DA PÁGINA 2 (VARIANDO FUNDO: MARROM TERRA) ================= */
+.body-pagina-2 {
+    min-height: 100vh;
+    background-color: #1f1712 !important; /* Marrom escuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+.grade-texto {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.bloco-texto {
+    flex: 1;
+    min-width: 280px;
+    background-color: #2b211a; 
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.bloco-texto h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #e9c46a; 
+}
+
+.bloco-texto p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ddd4c4;
+}
+
+/* ================= CONFIGURAÇÃO DA PÁGINA 3 (VARIANDO FUNDO: VERDE OLIVA FECHADO) ================= */
+.body-pagina-3 {
+    min-height: 100vh;
+    background-color: #141a13 !important; /* Verde baseado na paleta rural */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* Estilo novo em formato de fluxo vertical */
+.fluxo-linha {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+.passo-fluxo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.circulo-indicador {
+    width: 50px;
+    height: 50px;
+    background-color: #e76f51;
+    color: white;
+    font-weight: bold;
+    font-size: 1.3rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.bloco-fluxo {
+    background-color: #1f261d; /* Caixa verde escura combinando com o fundo */
+    padding: 20px 25px;
+    border-radius: 10px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.bloco-fluxo h3 {
+    color: #e9c46a;
+    margin-bottom: 8px;
+}
+
+.bloco-fluxo p {
+    color: #ddd4c4;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ================= BOTÕES ================= */
+.btn-avancar {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #e76f51; 
+    color: white;
+    padding: 14px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: background 0.3s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(231, 111, 81, 0.4);
+}
+
+.btn-avancar:hover {
+    background-color: #f4a261;
+    transform: scale(1.05);
+}
+
+.btn-voltar {
+    display: inline-block;
+    text-decoration: none;
+    color: #f4a261;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.btn-voltar:hover {
+    color: #e76f51;
+}
